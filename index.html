@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VM Placement Simulator</title>
+</head>
+
+
+<body style="text-align:center; font-family:Arial;">
+
+<h1 style="font-size:2em; margin-top:18px;">VM Placement Simulator</h1>
+
+<div style="display:inline-block; text-align:left; padding:18px 22px; border-radius:12px; box-shadow:0 2px 10px #aaa; background:#fafbff; margin-top:18px; font-size:1em;">
+    <label for="hosts">Number of Hosts <span style="color:#888; font-size:0.8em;">(e.g. 2, 5)</span></label><br>
+    <input id="hosts" style="width:180px; height:1.5em; font-size:0.95em; margin-bottom:10px;" placeholder="Number of Hosts"><br>
+
+    <label for="capacity">Host Capacity <span style="color:#888; font-size:0.8em;">(e.g. 60, 100)</span></label><br>
+    <input id="capacity" style="width:180px; height:1.5em; font-size:0.95em; margin-bottom:10px;" placeholder="Host Capacity"><br>
+
+    <label for="vms">Number of VMs <span style="color:#888; font-size:0.8em;">(e.g. 5, 10)</span></label><br>
+    <input id="vms" style="width:180px; height:1.5em; font-size:0.95em; margin-bottom:10px;" placeholder="Number of VMs"><br>
+
+    <label for="vmsize">VM Size <span style="color:#888; font-size:0.8em;">(e.g. 100, 20)</span></label><br>
+    <input id="vmsize" style="width:180px; height:1.5em; font-size:0.95em; margin-bottom:10px;" placeholder="VM Size"><br>
+
+    <div style="text-align:center; margin-top:12px;">
+        <button onclick="runSimulation()" style="font-size:1em; padding:7px 18px; border-radius:6px; border:1px solid #888; background:#e0e7ff; cursor:pointer;">Run Simulation</button>
+    </div>
+</div>
+
+<pre id="output" style="margin-top:18px; font-size:1em;"></pre>
+
+<script>
+function runSimulation() {
+    let hosts = document.getElementById("hosts").value;
+    let capacity = document.getElementById("capacity").value;
+    let vms = document.getElementById("vms").value;
+    let vmSize = document.getElementById("vmsize").value;
+
+    fetch(`http://127.0.0.1:7070?hosts=${hosts}&capacity=${capacity}&vms=${vms}&vmsize=${vmSize}`)
+        .then(res => res.text())
+        .then(data => {
+            document.getElementById("output").innerText = data;
+        })
+        .catch(() => {
+            alert("Backend not running!");
+        });
+}
+</script>
+
+</body>
+</html>
